@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class Obstacle : MonoBehaviour
 {
-    public float minSize = 0.5f;
+    public float minSize = 1f;
     public float maxSize = 2f;
-    public float minSpeed = 200f;
-    public float maxSpeed = 500f;
-    public float maxSpinSpeed = 10f;
+    public float minSpeed = 20f;
+    public float maxSpeed = 50f;
+    public float maxSpinSpeed = 5f;
+    public GameObject bounceEffectPrefab;
     Rigidbody2D rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,5 +30,14 @@ public class Obstacle : MonoBehaviour
     void Update()
     {
 
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Vector2 contactPoint = collision.GetContact(0).point; 
+        GameObject bounceEffect = Instantiate(bounceEffectPrefab, contactPoint, Quaternion.identity);
+
+        // Destroy the effect after 1 second
+        Destroy(bounceEffect, 1f);
     }
 }
