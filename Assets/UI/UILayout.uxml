@@ -1,13 +1,137 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Button text="Restart" name="RestartButton" double-click-selects-word="false" style="align-items: auto; position: absolute; align-self: center; top: 50%; -unity-font-definition: url(&quot;project://database/Assets/Fonts/PermanentMarker-Regular.ttf?fileID=12800000&amp;guid=23eeb81dc891b44eba7d1a4ed698efd0&amp;type=3#PermanentMarker-Regular&quot;); background-color: rgb(255, 125, 116); -unity-background-image-tint-color: rgb(255, 255, 255); border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; border-bottom-left-radius: 6px; border-left-color: rgb(255, 0, 0); border-top-color: rgb(255, 0, 0); border-right-color: rgb(255, 0, 0); border-bottom-color: rgb(255, 0, 0);"/>
-    <ui:Label text="Score: 0" name="ScoreLabel" parse-escape-sequences="true" style="top: 0; align-self: center; -unity-font-style: bold; font-size: 20px; color: rgb(255, 255, 255); -unity-text-outline-width: 0; border-top-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-right-color: rgb(255, 255, 255); border-left-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/PermanentMarker-Regular.ttf?fileID=12800000&amp;guid=23eeb81dc891b44eba7d1a4ed698efd0&amp;type=3#PermanentMarker-Regular&quot;); padding-left: 10px; padding-right: 10px; text-overflow: ellipsis; -unity-text-align: middle-left;"/>
-    <ui:Label text="High Score: 0" name="HighScoreLabel" style="-unity-text-align: middle-center; position: absolute; align-items: auto; align-self: center; -unity-background-image-tint-color: rgb(255, 201, 105); background-color: rgb(255, 174, 0); -unity-font-style: bold; -unity-font-definition: url(&quot;project://database/Assets/Fonts/PermanentMarker-Regular.ttf?fileID=12800000&amp;guid=23eeb81dc891b44eba7d1a4ed698efd0&amp;type=3#PermanentMarker-Regular&quot;); color: rgb(255, 255, 255); border-left-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; padding-left: 10px; padding-right: 10px; top: 44px; left: auto;"/>
-    <ui:VisualElement name="MobileRightControls" style="position: absolute; bottom: 40px; right: 20px; flex-direction: row; display: none;">
-        <ui:Button name="ThrustButton" text="▲" style="width: 90px; height: 90px; font-size: 32px; background-color: rgb(30, 150, 30); border-top-left-radius: 45px; border-top-right-radius: 45px; border-bottom-right-radius: 45px; border-bottom-left-radius: 45px; color: rgb(255, 255, 255); border-left-color: rgb(80, 200, 80); border-right-color: rgb(80, 200, 80); border-top-color: rgb(80, 200, 80); border-bottom-color: rgb(80, 200, 80); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px;"/>
-        <ui:Button name="FireButton" text="FIRE" style="width: 90px; height: 90px; font-size: 22px; background-color: rgb(180, 30, 30); border-top-left-radius: 45px; border-top-right-radius: 45px; border-bottom-right-radius: 45px; border-bottom-left-radius: 45px; color: rgb(255, 255, 255); border-left-color: rgb(230, 80, 80); border-right-color: rgb(230, 80, 80); border-top-color: rgb(230, 80, 80); border-bottom-color: rgb(230, 80, 80); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; margin-left: 16px;"/>
-    </ui:VisualElement>
-    <ui:VisualElement name="MobileLeftControls" style="position: absolute; bottom: 40px; left: 20px; flex-direction: row; display: none;">
-        <ui:Button name="RotateLeftButton" text="◀" style="width: 90px; height: 90px; font-size: 32px; background-color: rgb(30, 80, 180); border-top-left-radius: 45px; border-top-right-radius: 45px; border-bottom-right-radius: 45px; border-bottom-left-radius: 45px; color: rgb(255, 255, 255); border-left-color: rgb(80, 130, 230); border-right-color: rgb(80, 130, 230); border-top-color: rgb(80, 130, 230); border-bottom-color: rgb(80, 130, 230); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px;"/>
-        <ui:Button name="RotateRightButton" text="▶" style="width: 90px; height: 90px; font-size: 32px; background-color: rgb(30, 80, 180); border-top-left-radius: 45px; border-top-right-radius: 45px; border-bottom-right-radius: 45px; border-bottom-left-radius: 45px; color: rgb(255, 255, 255); border-left-color: rgb(80, 130, 230); border-right-color: rgb(80, 130, 230); border-top-color: rgb(80, 130, 230); border-bottom-color: rgb(80, 130, 230); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; margin-left: 16px;"/>
+    <Style src="UIStyles.uss" />
+
+    <ui:VisualElement name="Root" class="root" picking-mode="Ignore">
+
+        <!-- ============================================================ HUD -->
+        <ui:VisualElement name="Hud" class="hud" picking-mode="Ignore">
+
+            <ui:VisualElement name="HudTop" class="hud__top" picking-mode="Ignore">
+
+                <ui:VisualElement name="ScoreBlock" class="stat stat--primary" picking-mode="Ignore">
+                    <ui:Label text="SCORE" class="stat__caption" />
+                    <ui:Label text="0" name="ScoreValue" class="stat__value stat__value--big display" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="WaveBlock" class="stat stat--center" picking-mode="Ignore">
+                    <ui:Label text="WAVE" class="stat__caption" />
+                    <ui:Label text="1" name="WaveValue" class="stat__value display" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="SideBlock" class="hud__side" picking-mode="Ignore">
+                    <ui:VisualElement name="BestBlock" class="stat stat--right" picking-mode="Ignore">
+                        <ui:Label text="BEST" class="stat__caption" />
+                        <ui:Label text="0" name="BestValue" class="stat__value display" />
+                    </ui:VisualElement>
+                    <ui:Button text="II" name="PauseButton" class="icon-button" />
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+            <ui:VisualElement name="HudBottom" class="hud__bottom" picking-mode="Ignore">
+                <ui:VisualElement name="LivesRow" class="lives" picking-mode="Ignore" />
+                <ui:VisualElement name="PowerUpRow" class="powerups" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="ComboChip" class="combo" picking-mode="Ignore">
+                <ui:Label text="x2" name="ComboValue" class="combo__value display" />
+                <ui:VisualElement name="ComboTrack" class="combo__track" picking-mode="Ignore">
+                    <ui:VisualElement name="ComboFill" class="combo__fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- ================================================= floating layers -->
+        <ui:VisualElement name="Vignette" class="vignette" picking-mode="Ignore" />
+        <ui:VisualElement name="PopupLayer" class="popup-layer" picking-mode="Ignore" />
+
+        <ui:VisualElement name="Banner" class="banner" picking-mode="Ignore">
+            <ui:Label text="" name="BannerTitle" class="banner__title display" />
+            <ui:Label text="" name="BannerSubtitle" class="banner__subtitle" />
+        </ui:VisualElement>
+
+        <!-- ============================================================ MENU -->
+        <ui:VisualElement name="MenuScreen" class="screen">
+            <ui:VisualElement class="panel panel--wide">
+                <ui:Label text="SPRITE" class="title__line display" />
+                <ui:Label text="FLIGHT" class="title__line title__line--accent display" />
+                <ui:Label text="Break the rocks. Survive the waves." class="tagline" />
+
+                <ui:VisualElement class="best-pill">
+                    <ui:Label text="BEST" class="best-pill__caption" />
+                    <ui:Label text="0" name="MenuBestValue" class="best-pill__value display" />
+                </ui:VisualElement>
+
+                <ui:Button text="PLAY" name="PlayButton" class="button button--primary" />
+
+                <ui:VisualElement class="controls">
+                    <ui:VisualElement class="controls__row">
+                        <ui:Label text="A / D" class="key" />
+                        <ui:Label text="turn" class="controls__desc" />
+                        <ui:Label text="W" class="key" />
+                        <ui:Label text="thrust" class="controls__desc" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="controls__row">
+                        <ui:Label text="SPACE" class="key" />
+                        <ui:Label text="fire" class="controls__desc" />
+                        <ui:Label text="P / ESC" class="key" />
+                        <ui:Label text="pause" class="controls__desc" />
+                    </ui:VisualElement>
+                    <ui:Label text="Gamepad and touch supported" class="controls__note" />
+                </ui:VisualElement>
+
+                <ui:Button text="AUDIO: ON" name="MuteButton" class="button button--ghost button--small" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- =========================================================== PAUSE -->
+        <ui:VisualElement name="PauseScreen" class="screen">
+            <ui:VisualElement class="panel">
+                <ui:Label text="PAUSED" class="panel__title display" />
+                <ui:Button text="RESUME" name="ResumeButton" class="button button--primary" />
+                <ui:Button text="RESTART" name="PauseRestartButton" class="button button--ghost" />
+                <ui:Button text="MAIN MENU" name="PauseMenuButton" class="button button--ghost" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ======================================================= GAME OVER -->
+        <ui:VisualElement name="GameOverScreen" class="screen">
+            <ui:VisualElement class="panel">
+                <ui:Label text="NEW RECORD" name="RecordBadge" class="record-badge" />
+                <ui:Label text="GAME OVER" class="panel__title panel__title--danger display" />
+
+                <ui:VisualElement class="summary">
+                    <ui:VisualElement class="summary__row">
+                        <ui:Label text="Score" class="summary__key" />
+                        <ui:Label text="0" name="FinalScore" class="summary__value summary__value--hero display" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="summary__row">
+                        <ui:Label text="Best" class="summary__key" />
+                        <ui:Label text="0" name="FinalBest" class="summary__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="summary__row">
+                        <ui:Label text="Wave reached" class="summary__key" />
+                        <ui:Label text="1" name="FinalWave" class="summary__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="summary__row">
+                        <ui:Label text="Asteroids destroyed" class="summary__key" />
+                        <ui:Label text="0" name="FinalRocks" class="summary__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="summary__row">
+                        <ui:Label text="Time survived" class="summary__key" />
+                        <ui:Label text="0:00" name="FinalTime" class="summary__value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Button text="PLAY AGAIN" name="RetryButton" class="button button--primary" />
+                <ui:Button text="MAIN MENU" name="GameOverMenuButton" class="button button--ghost" />
+                <ui:Label text="SPACE to retry  •  ESC for menu" class="hint" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================================================== touch controls -->
+        <ui:Button text="FIRE" name="FireButton" class="fire-button" />
+
     </ui:VisualElement>
 </ui:UXML>

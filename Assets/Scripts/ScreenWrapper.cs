@@ -1,32 +1,47 @@
 using UnityEngine;
 
+/// <summary>
+/// Teleports the object to the opposite edge when it leaves the play area.
+/// Bounds come from <see cref="ScreenBounds"/>, so wrapping survives a window resize.
+/// </summary>
 public class ScreenWrapper : MonoBehaviour
 {
-    private Camera cam;
-    private float halfWidth;
-    private float halfHeight;
+    [Tooltip("How far past the edge the object travels before it wraps, as a fraction of its own size.")]
+    [Range(0f, 1.5f)] public float edgeOverlap = 0.5f;
+
+    [Tooltip("Extra world-space margin on top of the object's own size.")]
+    public float extraMargin = 0f;
+
+    Renderer[] renderers;
+    float cachedMargin = -1f;
+    float nextMarginRefresh;
 
     void Start()
     {
-        cam = Camera.main;
-        halfHeight = cam.orthographicSize;
-        halfWidth = halfHeight * cam.aspect;
+        renderers = GetComponentsInChildren<Renderer>(true);
     }
 
-    void Update()
+    void LateUpdate()
     {
-        Vector3 pos = transform.position;
+        transform.position = ScreenBounds.Wrap(transform.position, Margin());
+    }
 
-        if (pos.x > halfWidth)
-            pos.x = -halfWidth;
-        else if (pos.x < -halfWidth)
-            pos.x = halfWidth;
+    float Margin()
+    {
+        // Object size rarely changes, so only re-measure occasionally.
+        if (cachedMargin >= 0f && Time.time < nextMarginRefresh) return cachedMargin;
 
-        if (pos.y > halfHeight)
-            pos.y = -halfHeight;
-        else if (pos.y < -halfHeight)
-            pos.y = halfHeight;
+        nextMarginRefresh = Time.time + 0.5f;
 
-        transform.position = pos;
+        float extent = 0f;
+        if (renderers != null)
+        {
+            foreach (Renderer r in renderers)
+                if (r != null && r.enabled)
+                    extent = Mathf.Max(extent, Mathf.Max(r.bounds.extents.x, r.bounds.extents.y));
+        }
+
+        cachedMargin = extent * edgeOverlap + extraMargin;
+        return cachedMargin;
     }
 }

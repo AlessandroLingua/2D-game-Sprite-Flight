@@ -1,97 +1,180 @@
 using UnityEngine;
 
+/// <summary>
+/// Parallax starfield. Three depth layers drift at different speeds, the nearest
+/// stars twinkle, and a few soft nebula clouds sit far behind everything, which
+/// gives the empty background a sense of depth and motion.
+/// </summary>
 public class SpaceDust : MonoBehaviour
 {
+    [Header("Density")]
     public int dustCount = 100;
+    [Tooltip("Multiplies dustCount. Lower this if you need to save performance.")]
+    [Range(0.25f, 5f)] public float densityMultiplier = 3f;
+
+    [Header("Motion")]
     public float minSpeed = 0.02f;
     public float maxSpeed = 0.25f;
+
+    [Header("Look")]
     public float minSize = 0.03f;
     public float maxSize = 0.14f;
     [Range(0f, 1f)] public float minAlpha = 0.08f;
     [Range(0f, 1f)] public float maxAlpha = 0.55f;
+    [Tooltip("How strongly the nearest layer pulses.")]
+    [Range(0f, 1f)] public float twinkleStrength = 0.45f;
 
-    private struct Particle
+    [Header("Nebulae")]
+    public int nebulaCount = 3;
+    [Range(0f, 0.4f)] public float nebulaAlpha = 0.13f;
+
+    struct Star
     {
         public Transform transform;
+        public SpriteRenderer renderer;
         public Vector2 velocity;
+        public float baseAlpha;
+        public float twinklePhase;
+        public float twinkleSpeed;
     }
 
-    private Particle[] particles;
-    private float halfWidth, halfHeight;
+    // Per-layer speed, size and brightness multipliers: far stars are small, dim and slow.
+    static readonly float[] layerSpeed = { 0.35f, 0.7f, 1.25f };
+    static readonly float[] layerSize = { 0.6f, 0.85f, 1.3f };
+    static readonly float[] layerAlpha = { 0.55f, 0.8f, 1.15f };
+    static readonly int[] layerSorting = { -40, -35, -30 };
+
+    static readonly Color[] starTints =
+    {
+        Color.white, Color.white, Color.white, Color.white,
+        new Color(0.72f, 0.88f, 1.00f),   // blue-white
+        new Color(1.00f, 0.90f, 0.76f),   // warm
+        new Color(0.80f, 1.00f, 0.98f),   // cyan
+        new Color(1.00f, 0.80f, 0.92f),   // pink
+    };
+
+    Star[] stars;
+    Sprite dotSprite;
+    Sprite cloudSprite;
 
     void Start()
     {
-        Camera cam = Camera.main;
-        halfHeight = cam.orthographicSize;
-        halfWidth = halfHeight * cam.aspect;
+        dotSprite = BuildRadialSprite(24, 2.0f);
+        cloudSprite = BuildRadialSprite(128, 0.9f);
 
-        Sprite dot = CreateDotSprite();
-        particles = new Particle[dustCount];
+        int total = Mathf.Max(1, Mathf.RoundToInt(dustCount * densityMultiplier));
+        stars = new Star[total];
 
-        for (int i = 0; i < dustCount; i++)
-            particles[i] = CreateParticle(dot);
+        for (int i = 0; i < total; i++)
+            stars[i] = CreateStar(i % 3);
+
+        for (int i = 0; i < nebulaCount; i++)
+            CreateNebula();
     }
 
     void Update()
     {
-        for (int i = 0; i < particles.Length; i++)
-        {
-            if (particles[i].transform == null) continue;
+        float halfWidth = ScreenBounds.HalfWidth;
+        float halfHeight = ScreenBounds.HalfHeight;
+        float dt = Time.deltaTime;
 
-            particles[i].transform.position += (Vector3)particles[i].velocity * Time.deltaTime;
-            Wrap(particles[i].transform);
+        for (int i = 0; i < stars.Length; i++)
+        {
+            Transform t = stars[i].transform;
+            if (t == null) continue;
+
+            Vector3 p = t.position + (Vector3)(stars[i].velocity * dt);
+
+            if (p.x > halfWidth) p.x = -halfWidth;
+            else if (p.x < -halfWidth) p.x = halfWidth;
+            if (p.y > halfHeight) p.y = -halfHeight;
+            else if (p.y < -halfHeight) p.y = halfHeight;
+
+            t.position = p;
+
+            if (stars[i].twinkleSpeed > 0f && stars[i].renderer != null)
+            {
+                float pulse = 1f + Mathf.Sin(Time.time * stars[i].twinkleSpeed + stars[i].twinklePhase) * twinkleStrength;
+                Color c = stars[i].renderer.color;
+                c.a = Mathf.Clamp01(stars[i].baseAlpha * pulse);
+                stars[i].renderer.color = c;
+            }
         }
     }
 
-    Particle CreateParticle(Sprite dot)
+    Star CreateStar(int layer)
     {
-        GameObject go = new GameObject("Dust");
-        go.transform.parent = transform;
+        var go = new GameObject("Star");
+        go.transform.SetParent(transform, false);
         go.transform.position = new Vector3(
-            Random.Range(-halfWidth, halfWidth),
-            Random.Range(-halfHeight, halfHeight),
+            Random.Range(-ScreenBounds.HalfWidth, ScreenBounds.HalfWidth),
+            Random.Range(-ScreenBounds.HalfHeight, ScreenBounds.HalfHeight),
             0f);
 
-        float size = Random.Range(minSize, maxSize);
+        float size = Random.Range(minSize, maxSize) * layerSize[layer];
         go.transform.localScale = Vector3.one * size;
 
-        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = dot;
-        sr.color = new Color(1f, 1f, 1f, Random.Range(minAlpha, maxAlpha));
-        sr.sortingOrder = -10;
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = dotSprite;
+        sr.sortingOrder = layerSorting[layer];
 
-        Vector2 velocity = Random.insideUnitCircle.normalized * Random.Range(minSpeed, maxSpeed);
-        return new Particle { transform = go.transform, velocity = velocity };
-    }
+        Color tint = starTints[Random.Range(0, starTints.Length)];
+        float alpha = Mathf.Clamp01(Random.Range(minAlpha, maxAlpha) * layerAlpha[layer]);
+        sr.color = new Color(tint.r, tint.g, tint.b, alpha);
 
-    void Wrap(Transform t)
-    {
-        Vector3 p = t.position;
-        if (p.x > halfWidth)  p.x = -halfWidth;
-        else if (p.x < -halfWidth) p.x = halfWidth;
-        if (p.y > halfHeight) p.y = -halfHeight;
-        else if (p.y < -halfHeight) p.y = halfHeight;
-        t.position = p;
-    }
+        Vector2 direction = Random.insideUnitCircle.normalized;
+        if (direction == Vector2.zero) direction = Vector2.right;
 
-    Sprite CreateDotSprite()
-    {
-        const int size = 16;
-        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        tex.filterMode = FilterMode.Bilinear;
-        Vector2 center = new Vector2(size / 2f, size / 2f);
-        float radius = size / 2f;
-
-        for (int x = 0; x < size; x++)
+        return new Star
         {
-            for (int y = 0; y < size; y++)
+            transform = go.transform,
+            renderer = sr,
+            velocity = direction * Random.Range(minSpeed, maxSpeed) * layerSpeed[layer],
+            baseAlpha = alpha,
+            twinklePhase = Random.value * 10f,
+            // Only the nearest layer twinkles, so the effect stays subtle.
+            twinkleSpeed = layer == 2 ? Random.Range(1.2f, 3.2f) : 0f
+        };
+    }
+
+    void CreateNebula()
+    {
+        var go = new GameObject("Nebula");
+        go.transform.SetParent(transform, false);
+        go.transform.position = new Vector3(
+            Random.Range(-ScreenBounds.HalfWidth, ScreenBounds.HalfWidth),
+            Random.Range(-ScreenBounds.HalfHeight, ScreenBounds.HalfHeight),
+            0f);
+
+        go.transform.localScale = Vector3.one * Random.Range(7f, 13f);
+        go.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = cloudSprite;
+        sr.sortingOrder = -50;
+
+        Color tint = Color.HSVToRGB(Random.value < 0.5f ? Random.Range(0.52f, 0.62f) : Random.Range(0.82f, 0.94f),
+                                    0.65f, 1f);
+        sr.color = new Color(tint.r, tint.g, tint.b, nebulaAlpha * Random.Range(0.6f, 1.2f));
+    }
+
+    static Sprite BuildRadialSprite(int size, float falloff)
+    {
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
+        var pixels = new Color[size * size];
+        float radius = size * 0.5f;
+        Vector2 center = new Vector2(radius, radius);
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
             {
-                float dist = Vector2.Distance(new Vector2(x, y), center);
-                float a = Mathf.Pow(Mathf.Clamp01(1f - dist / radius), 1.8f);
-                tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), center) / radius;
+                pixels[y * size + x] = new Color(1f, 1f, 1f, Mathf.Pow(Mathf.Clamp01(1f - d), falloff));
             }
         }
 
+        tex.SetPixels(pixels);
         tex.Apply();
         return Sprite.Create(tex, new Rect(0, 0, size, size), Vector2.one * 0.5f, size);
     }

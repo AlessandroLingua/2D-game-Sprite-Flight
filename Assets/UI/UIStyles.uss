@@ -1,0 +1,575 @@
+/* ============================================================================
+   Sprite Flight — HUD and menus.
+   Designed against the 900 x 900 reference resolution set in PanelSettings.
+   ========================================================================== */
+
+.root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(232, 244, 255);
+    font-size: 18px;
+}
+
+/* Display font, reserved for titles and numbers that need personality. */
+.display {
+    -unity-font-definition: url("project://database/Assets/Fonts/PermanentMarker-Regular.ttf?fileID=12800000&guid=23eeb81dc891b44eba7d1a4ed698efd0&type=3#PermanentMarker-Regular");
+}
+
+/* ============================================================ HUD */
+
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hud__top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 18px;
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+.hud__side {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.stat {
+    align-items: flex-start;
+}
+
+.stat--center {
+    align-items: center;
+    padding-top: 4px;
+}
+
+.stat--right {
+    align-items: flex-end;
+    margin-right: 14px;
+}
+
+.stat__caption {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgb(124, 141, 166);
+    -unity-font-style: bold;
+    margin-bottom: -2px;
+}
+
+.stat__value {
+    font-size: 30px;
+    color: rgb(232, 244, 255);
+    text-shadow: 0 0 14px rgba(64, 224, 255, 0.55);
+}
+
+.stat__value--big {
+    font-size: 46px;
+}
+
+.hud__bottom {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+}
+
+/* --------------------------------------------------------- lives */
+
+.lives {
+    flex-direction: row;
+    align-items: center;
+}
+
+.life-pip {
+    width: 15px;
+    height: 15px;
+    margin-right: 11px;
+    rotate: 45deg;
+    background-color: rgb(64, 224, 255);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(200, 245, 255, 0.9);
+    border-right-color: rgba(200, 245, 255, 0.9);
+    border-top-color: rgba(200, 245, 255, 0.9);
+    border-bottom-color: rgba(200, 245, 255, 0.9);
+    transition: background-color 0.2s ease-out, scale 0.2s ease-out;
+}
+
+.life-pip--lost {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-left-color: rgba(255, 255, 255, 0.22);
+    border-right-color: rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+    scale: 0.72 0.72;
+}
+
+/* ----------------------------------------------------- power-ups */
+
+.powerups {
+    flex-direction: row;
+    margin-top: 12px;
+}
+
+.powerup-chip {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 8px;
+    border-radius: 20px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    background-color: rgba(9, 13, 26, 0.75);
+}
+
+.powerup-chip__label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    -unity-font-style: bold;
+}
+
+.powerup-chip__time {
+    font-size: 12px;
+    margin-left: 8px;
+    color: rgba(232, 244, 255, 0.65);
+}
+
+/* --------------------------------------------------------- combo */
+
+.combo {
+    position: absolute;
+    right: 26px;
+    bottom: 24px;
+    align-items: flex-end;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+.combo--visible {
+    opacity: 1;
+}
+
+.combo__value {
+    font-size: 40px;
+    color: rgb(255, 200, 87);
+    text-shadow: 0 0 18px rgba(255, 160, 40, 0.75);
+}
+
+.combo__track {
+    width: 92px;
+    height: 5px;
+    margin-top: 2px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.combo__fill {
+    height: 5px;
+    width: 100%;
+    border-radius: 3px;
+    background-color: rgb(255, 200, 87);
+}
+
+/* ============================================== floating feedback */
+
+.vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 260px;
+    border-left-width: 110px;
+    border-right-width: 110px;
+    border-top-width: 80px;
+    border-bottom-width: 80px;
+    border-left-color: rgba(255, 60, 60, 0);
+    border-right-color: rgba(255, 60, 60, 0);
+    border-top-color: rgba(255, 60, 60, 0);
+    border-bottom-color: rgba(255, 60, 60, 0);
+}
+
+.popup-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.popup {
+    position: absolute;
+    -unity-font-style: bold;
+    font-size: 22px;
+    -unity-text-align: middle-center;
+}
+
+.banner {
+    position: absolute;
+    top: 26%;
+    left: 0;
+    right: 0;
+    align-items: center;
+    opacity: 0;
+}
+
+.banner__title {
+    font-size: 58px;
+    letter-spacing: 4px;
+    color: rgb(232, 244, 255);
+    text-shadow: 0 0 26px rgba(64, 224, 255, 0.8);
+}
+
+.banner__subtitle {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: rgb(124, 141, 166);
+    -unity-font-style: bold;
+}
+
+/* ======================================================== screens */
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(3, 6, 14, 0.72);
+    display: none;
+}
+
+.panel {
+    width: 420px;
+    max-width: 92%;
+    align-items: center;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    padding-left: 32px;
+    padding-right: 32px;
+    border-radius: 22px;
+    background-color: rgba(9, 13, 26, 0.94);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(64, 224, 255, 0.30);
+    border-right-color: rgba(64, 224, 255, 0.30);
+    border-top-color: rgba(64, 224, 255, 0.30);
+    border-bottom-color: rgba(64, 224, 255, 0.30);
+}
+
+.panel--wide {
+    width: 460px;
+}
+
+.panel__title {
+    font-size: 46px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 22px rgba(64, 224, 255, 0.7);
+}
+
+.panel__title--danger {
+    color: rgb(255, 120, 120);
+    text-shadow: 0 0 24px rgba(255, 70, 70, 0.65);
+}
+
+/* --------------------------------------------------------- title */
+
+.title__line {
+    font-size: 68px;
+    letter-spacing: 8px;
+    margin-bottom: -14px;
+    text-shadow: 0 0 24px rgba(64, 224, 255, 0.55);
+}
+
+.title__line--accent {
+    color: rgb(64, 224, 255);
+    margin-bottom: 6px;
+}
+
+.tagline {
+    font-size: 16px;
+    color: rgb(124, 141, 166);
+    margin-bottom: 20px;
+}
+
+.best-pill {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 18px;
+    padding-right: 18px;
+    margin-bottom: 22px;
+    border-radius: 20px;
+    background-color: rgba(255, 200, 87, 0.12);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(255, 200, 87, 0.35);
+    border-right-color: rgba(255, 200, 87, 0.35);
+    border-top-color: rgba(255, 200, 87, 0.35);
+    border-bottom-color: rgba(255, 200, 87, 0.35);
+}
+
+.best-pill__caption {
+    font-size: 13px;
+    letter-spacing: 3px;
+    -unity-font-style: bold;
+    color: rgb(255, 200, 87);
+    margin-right: 12px;
+}
+
+.best-pill__value {
+    font-size: 24px;
+    color: rgb(255, 222, 150);
+}
+
+/* ------------------------------------------------------- buttons */
+
+.button {
+    width: 100%;
+    height: 54px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 20px;
+    letter-spacing: 3px;
+    -unity-font-style: bold;
+    border-radius: 14px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    transition: background-color 0.14s ease-out, scale 0.14s ease-out, color 0.14s ease-out;
+}
+
+.button--primary {
+    background-color: rgb(64, 224, 255);
+    color: rgb(4, 12, 22);
+    border-left-color: rgba(180, 245, 255, 0.9);
+    border-right-color: rgba(180, 245, 255, 0.9);
+    border-top-color: rgba(180, 245, 255, 0.9);
+    border-bottom-color: rgba(180, 245, 255, 0.9);
+}
+
+.button--primary:hover {
+    background-color: rgb(140, 240, 255);
+    scale: 1.03 1.03;
+}
+
+.button--primary:active {
+    background-color: rgb(40, 190, 220);
+    scale: 0.98 0.98;
+}
+
+.button--ghost {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: rgb(200, 218, 236);
+    border-left-color: rgba(255, 255, 255, 0.18);
+    border-right-color: rgba(255, 255, 255, 0.18);
+    border-top-color: rgba(255, 255, 255, 0.18);
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.button--ghost:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgb(255, 255, 255);
+}
+
+.button--ghost:active {
+    background-color: rgba(255, 255, 255, 0.04);
+    scale: 0.98 0.98;
+}
+
+.button--small {
+    height: 40px;
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    letter-spacing: 2px;
+    -unity-font-style: bold;
+    border-radius: 21px;
+    color: rgb(200, 218, 236);
+    background-color: rgba(9, 13, 26, 0.7);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.20);
+    border-right-color: rgba(255, 255, 255, 0.20);
+    border-top-color: rgba(255, 255, 255, 0.20);
+    border-bottom-color: rgba(255, 255, 255, 0.20);
+    transition: background-color 0.14s ease-out, scale 0.14s ease-out;
+}
+
+.icon-button:hover {
+    background-color: rgba(64, 224, 255, 0.22);
+    scale: 1.06 1.06;
+}
+
+/* ------------------------------------------------------ controls */
+
+.controls {
+    width: 100%;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.controls__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.key {
+    font-size: 12px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    color: rgb(200, 218, 236);
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.18);
+    border-right-color: rgba(255, 255, 255, 0.18);
+    border-top-color: rgba(255, 255, 255, 0.18);
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.controls__desc {
+    font-size: 13px;
+    color: rgb(124, 141, 166);
+    margin-left: 8px;
+    margin-right: 18px;
+}
+
+.controls__note {
+    font-size: 12px;
+    color: rgba(124, 141, 166, 0.75);
+    margin-top: 4px;
+}
+
+/* ------------------------------------------------------- summary */
+
+.record-badge {
+    font-size: 13px;
+    letter-spacing: 4px;
+    -unity-font-style: bold;
+    color: rgb(6, 14, 24);
+    background-color: rgb(255, 200, 87);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    display: none;
+}
+
+.summary {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.summary__row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+.summary__key {
+    font-size: 15px;
+    color: rgb(124, 141, 166);
+}
+
+.summary__value {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(232, 244, 255);
+}
+
+.summary__value--hero {
+    font-size: 34px;
+    color: rgb(64, 224, 255);
+    text-shadow: 0 0 18px rgba(64, 224, 255, 0.6);
+}
+
+.hint {
+    font-size: 12px;
+    color: rgba(124, 141, 166, 0.8);
+    margin-top: 16px;
+    letter-spacing: 1px;
+}
+
+/* ================================================= touch controls */
+
+.fire-button {
+    position: absolute;
+    right: 28px;
+    bottom: 92px;
+    width: 96px;
+    height: 96px;
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 2px;
+    -unity-font-style: bold;
+    border-radius: 48px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(255, 78, 168, 0.28);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgba(255, 120, 190, 0.85);
+    border-right-color: rgba(255, 120, 190, 0.85);
+    border-top-color: rgba(255, 120, 190, 0.85);
+    border-bottom-color: rgba(255, 120, 190, 0.85);
+    display: none;
+}
+
+.fire-button:active {
+    background-color: rgba(255, 78, 168, 0.6);
+    scale: 0.94 0.94;
+}

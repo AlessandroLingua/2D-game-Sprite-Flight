@@ -16,8 +16,11 @@ public class ExampleShipControl : MonoBehaviour {
 	void Update () {
 	
 	
-		if (Input.GetKeyDown(KeyCode.Escape))
-			Screen.lockCursor = !Screen.lockCursor;	
+		if (Input.GetKeyDown(KeyCode.Escape)) {
+			bool wasLocked = Cursor.lockState == CursorLockMode.Locked;
+			Cursor.lockState = wasLocked ? CursorLockMode.None : CursorLockMode.Locked;
+			Cursor.visible = wasLocked;
+		}
 	
 	
 	
