@@ -67,16 +67,24 @@
 
                 <ui:VisualElement class="controls">
                     <ui:VisualElement class="controls__row">
-                        <ui:Label text="A / D" class="key" />
-                        <ui:Label text="turn" class="controls__desc" />
-                        <ui:Label text="W" class="key" />
-                        <ui:Label text="thrust" class="controls__desc" />
+                        <ui:VisualElement class="controls__cell">
+                            <ui:Label text="A / D" class="key" />
+                            <ui:Label text="turn" class="controls__desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="controls__cell">
+                            <ui:Label text="W" class="key" />
+                            <ui:Label text="thrust" class="controls__desc" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="controls__row">
-                        <ui:Label text="SPACE" class="key" />
-                        <ui:Label text="fire" class="controls__desc" />
-                        <ui:Label text="P / ESC" class="key" />
-                        <ui:Label text="pause" class="controls__desc" />
+                        <ui:VisualElement class="controls__cell">
+                            <ui:Label text="SPACE" class="key" />
+                            <ui:Label text="fire" class="controls__desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="controls__cell">
+                            <ui:Label text="P / ESC" class="key" />
+                            <ui:Label text="pause" class="controls__desc" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Gamepad and touch supported" class="controls__note" />
                 </ui:VisualElement>

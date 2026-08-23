@@ -26,6 +26,7 @@ public class UIManager : MonoBehaviour
     Button retryButton, gameOverMenuButton, muteButton, fireButton;
 
     readonly List<VisualElement> lifePips = new List<VisualElement>();
+    readonly List<VisualElement> autoFitPanels = new List<VisualElement>();
     VisualElement shieldChip, rapidChip, tripleChip;
     Label rapidChipTime, tripleChipTime;
 
@@ -116,6 +117,7 @@ public class UIManager : MonoBehaviour
 
         BuildPowerUpChips();
         WireButtons();
+        SetupAutoFit();
         SubscribeToGame();
 
         bound = true;
@@ -347,6 +349,54 @@ public class UIManager : MonoBehaviour
         vignette.style.borderBottomColor = color;
         vignette.style.borderLeftColor = color;
         vignette.style.borderRightColor = color;
+    }
+
+    // ---------------------------------------------------------------- fitting
+
+    /// <summary>
+    /// The panel settings scale the UI on width, so a wide window leaves very little
+    /// vertical room (900 / aspect reference units). Panels are laid out at their
+    /// natural height and scaled down as a whole when that does not fit, instead of
+    /// letting flexbox crush individual rows until their text overlaps.
+    /// </summary>
+    void SetupAutoFit()
+    {
+        RegisterAutoFit(menuScreen);
+        RegisterAutoFit(pauseScreen);
+        RegisterAutoFit(gameOverScreen);
+
+        if (root != null) root.RegisterCallback<GeometryChangedEvent>(_ => FitAllPanels());
+    }
+
+    void RegisterAutoFit(VisualElement screen)
+    {
+        VisualElement panel = screen?.Q<VisualElement>(className: "panel");
+        if (panel == null) return;
+
+        autoFitPanels.Add(panel);
+
+        // Fires when the panel is first laid out, and again each time its screen is shown.
+        panel.RegisterCallback<GeometryChangedEvent>(_ => FitPanel(panel));
+    }
+
+    void FitAllPanels()
+    {
+        foreach (VisualElement panel in autoFitPanels) FitPanel(panel);
+    }
+
+    void FitPanel(VisualElement panel)
+    {
+        if (panel == null || root == null) return;
+
+        float available = root.resolvedStyle.height - 32f;
+        float needed = panel.resolvedStyle.height;
+
+        // A hidden screen has no layout yet; it gets fitted the moment it is shown.
+        if (available <= 0f || needed <= 0f) return;
+
+        // scale is a visual transform, so this never feeds back into layout.
+        float factor = Mathf.Clamp(available / needed, 0.4f, 1f);
+        panel.style.scale = new Scale(new Vector2(factor, factor));
     }
 
     // ---------------------------------------------------------------- state
